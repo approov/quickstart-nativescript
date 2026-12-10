@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpResponse } from '@angular/common/http';
+import { Graphic, Outcome, Reply, TIMEOUT_MS } from '../shapes/outcome';
+import * as requests from '../shapes/requests';
 
 @Component({
   selector: 'ns-app',
@@ -7,9 +9,6 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
   standalone: false,
 })
 export class AppComponent {
-  readonly imageBaseUrl = '~/assets/';
-  readonly imageExtension = 'png';
-
   // CHANGE TO v3 FOR APPROOV API PROTECTION
   readonly VERSION = 'v1';
 
@@ -25,48 +24,60 @@ export class AppComponent {
   // Tells the Shapes API which quickstart sent the request
   readonly QUICKSTART_ID = 'quickstart-nativescript/demo-angular';
 
-  private image = 'approov';
-
   message = 'Tap Hello to Start...';
-  imageUrl = this.getImageUrl(this.image);
+  imageUrl = '~/assets/approov.png';
 
   constructor(private httpClient: HttpClient) {
+    // shows the last result until the new screen replaces it
+    requests.subscribe((state) => {
+      if (state.outcome) {
+        this.show(state.outcome);
+      }
+    });
+  }
+
+  show(outcome: Outcome): void {
+    this.message = [outcome.pill, outcome.code, outcome.title, outcome.body].filter((part) => part).join(' · ');
+    const shape = [Graphic.HELLO, Graphic.CIRCLE, Graphic.SQUARE, Graphic.TRIANGLE, Graphic.RECTANGLE].indexOf(outcome.graphic) >= 0;
+    this.imageUrl = shape ? `~/assets/${outcome.graphic}.png` : '~/assets/confused.png';
   }
 
   onHelloButtonTap(): void {
-    this.httpClient.get(this.HELLO_URL, {
-      headers: { "Api-Key": this.API_KEY, "X-Approov-Quickstart": this.QUICKSTART_ID },
-      responseType: 'text'
-    }).subscribe({
-      next: (response: string) => {
-        console.log('Hello Response => ', response);
-        this.message = response;
-        this.imageUrl = this.getImageUrl('hello');
-      },
-      error: (errorResponse: HttpErrorResponse) => {
-        console.log('Hello API Error Response ', errorResponse);
-        this.message = `Error: ${errorResponse.status}, Message: ${errorResponse.statusText}`;
-        this.imageUrl = this.getImageUrl('confused');
-      }
-    });
+    requests.startRequest('hello', this.HELLO_URL, (url) => this.sendRequest(url));
   }
 
   onShapeButtonTap(): void {
-    this.httpClient.get(this.SHAPE_URL, { headers: { "Api-Key": this.API_KEY, "X-Approov-Quickstart": this.QUICKSTART_ID } }).subscribe({
-      next: (response: any) => {
-        console.log('Shapes Response => ', response);
-        this.message = response.status;
-        this.imageUrl = this.getImageUrl(response.shape.toLowerCase());
-      },
-      error: (err: HttpErrorResponse) => {
-        console.log('Shapes API Error Response => ', err);
-        this.message = `Error: ${err.status}, Message: ${err.statusText}`;
-        this.imageUrl = this.getImageUrl('confused');
-      }
-    });
+    requests.startRequest('shape', this.SHAPE_URL, (url) => this.sendRequest(url));
   }
 
-  getImageUrl(name: string): string {
-    return `${this.imageBaseUrl}${name}.${this.imageExtension}`;
+  // Sends one GET request with HttpClient. The body is read as text whatever
+  // the status; the promise rejects only when no response came back.
+  sendRequest(url: string): Promise<Reply> {
+    return new Promise<Reply>((resolve, reject) => {
+      this.httpClient.get(url, {
+        headers: { 'Api-Key': this.API_KEY, 'X-Approov-Quickstart': this.QUICKSTART_ID },
+        observe: 'response',
+        responseType: 'text',
+        timeout: TIMEOUT_MS,
+      }).subscribe({
+        next: (response: HttpResponse<string>) => resolve({
+          status: response.status,
+          body: response.body,
+          requestIdHeader: response.headers.get('X-Request-ID'),
+        }),
+        error: (error: HttpErrorResponse) => {
+          if (error.status > 0) {
+            resolve({
+              status: error.status,
+              body: typeof error.error === 'string' ? error.error : null,
+              requestIdHeader: error.headers.get('X-Request-ID'),
+            });
+          } else {
+            // the HTTP client's own error, for example the platform's network error
+            reject(error.error instanceof Error ? error.error : new Error(error.message));
+          }
+        },
+      });
+    });
   }
 }

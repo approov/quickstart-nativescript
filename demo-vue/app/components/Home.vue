@@ -25,8 +25,12 @@
 // UNCOMMENT FOR APPROOV
 //import { ApproovService } from '@approov/nativescript-approov';
 
-import { defineComponent } from "nativescript-vue";
-import * as HttpModule from '@nativescript/core/http';
+import { defineComponent } from 'nativescript-vue';
+import { Http, HttpResponse } from '@nativescript/core';
+import { headerOf, Reply, TIMEOUT_MS } from '../shapes/outcome';
+import { Graphic } from '../shapes/outcome';
+import type { Outcome } from '../shapes/outcome';
+import * as requests from '../shapes/requests';
 
 // CHANGE TO v3 FOR APPROOV API PROTECTION
 const VERSION = 'v1';
@@ -43,6 +47,25 @@ const API_KEY = "yXClypapWNHIifHUWmBIyPFAm";
 // Tells the Shapes API which quickstart sent the request
 const QUICKSTART_ID = 'quickstart-nativescript/demo-vue';
 
+// Sends one GET request with the Http module. The reply is read whatever its
+// status; the promise rejects only when no response came back.
+function sendRequest(url: string): Promise<Reply> {
+  return Http.request({
+    method: 'GET',
+    url: url,
+    headers: { 'Api-Key': API_KEY, 'X-Approov-Quickstart': QUICKSTART_ID },
+    timeout: TIMEOUT_MS,
+  }).then((response: HttpResponse) => {
+    let body: string | null = null;
+    try {
+      body = response.content ? response.content.toString() : null;
+    } catch (e) {
+      // a body that is not text counts as no body
+    }
+    return { status: response.statusCode, body: body, requestIdHeader: headerOf(response.headers, 'X-Request-ID') };
+  });
+}
+
 export default defineComponent({
   beforeCreate() {
     // UNCOMMENT FOR APPROOV
@@ -57,42 +80,26 @@ export default defineComponent({
       imageUrl: '~/assets/approov.png',
     }
   },
+  mounted() {
+    // shows the last result until the new screen replaces it
+    requests.subscribe((state) => {
+      if (state.outcome) {
+        this.show(state.outcome);
+      }
+    });
+  },
   methods: {
+    show(outcome: Outcome) {
+      this.message = [outcome.pill, outcome.code, outcome.title, outcome.body].filter((part) => part).join(' · ');
+      const shape = [Graphic.HELLO, Graphic.CIRCLE, Graphic.SQUARE, Graphic.TRIANGLE, Graphic.RECTANGLE].indexOf(outcome.graphic) >= 0;
+      this.imageUrl = shape ? `~/assets/${outcome.graphic}.png` : '~/assets/confused.png';
+    },
     onHelloButtonTap() {
-      HttpModule.getString({
-        method: 'GET',
-        url: HELLO_URL,
-        headers: {"Api-Key": API_KEY, "X-Approov-Quickstart": QUICKSTART_ID}
-      })
-      .then((response: string) => {
-        console.log('Hello API Success Response => ', response);
-        this.message = response;
-        this.imageUrl = '~/assets/hello.png';
-      })
-      .catch((error: any) => {
-        console.log('Hello API Error Response => ', error);
-        this.message = `Error: ${error.statusCode}, Message: ${error.reason}`;
-        this.imageUrl = '~/assets/confused.png';
-      });
+      requests.startRequest('hello', HELLO_URL, sendRequest);
     },
     onShapeButtonTap() {
-      HttpModule.getJSON<any>({
-        method: 'GET',
-        url: SHAPE_URL,
-        headers: {"Api-Key": API_KEY, "X-Approov-Quickstart": QUICKSTART_ID}
-      })
-      .then((resp: any) => resp.shape ? resp : Promise.reject(resp))
-      .then((response: any) => {
-        console.log('Shapes API Success Response => ', response);
-        this.message = response.status;
-        this.imageUrl = `~/assets/${response.shape.toLowerCase()}.png`;
-      })
-      .catch((err: any) => {
-        console.log('Shapes API Error Response => ', err);
-        this.message = `Error: ${err.statusCode}, Message: ${err.reason}`;
-        this.imageUrl = '~/assets/confused.png';
-      });
+      requests.startRequest('shape', SHAPE_URL, sendRequest);
     },
   },
-})
+});
 </script>
