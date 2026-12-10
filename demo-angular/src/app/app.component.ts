@@ -13,7 +13,7 @@ export class AppComponent {
   // CHANGE TO v3 FOR APPROOV API PROTECTION
   readonly VERSION = 'v1';
 
-  readonly HELLO_URL = `https://shapes.approov.io/${this.VERSION}/hello`;
+  readonly HELLO_URL = `https://shapes.approov.io/hello`;
   readonly SHAPE_URL = `https://shapes.approov.io/${this.VERSION}/shapes`;
 
   // COMMENT THE LINE BELOW IF USING APPROOV WITH SECRETS PROTECTION
@@ -21,6 +21,9 @@ export class AppComponent {
 
   // UNCOMMENT THE LINE BELOW IF USING APPROOV WITH SECRETS PROTECTION
   //readonly API_KEY = "shapes_api_key_placeholder";
+
+  // Tells the Shapes API which quickstart sent the request
+  readonly QUICKSTART_ID = 'quickstart-nativescript/demo-angular';
 
   private image = 'approov';
 
@@ -31,10 +34,13 @@ export class AppComponent {
   }
 
   onHelloButtonTap(): void {
-    this.httpClient.get(this.HELLO_URL).subscribe({
-      next: (response: { text: string; message: string }) => {
+    this.httpClient.get(this.HELLO_URL, {
+      headers: { "Api-Key": this.API_KEY, "X-Approov-Quickstart": this.QUICKSTART_ID },
+      responseType: 'text'
+    }).subscribe({
+      next: (response: string) => {
         console.log('Hello Response => ', response);
-        this.message = response.text;
+        this.message = response;
         this.imageUrl = this.getImageUrl('hello');
       },
       error: (errorResponse: HttpErrorResponse) => {
@@ -46,7 +52,7 @@ export class AppComponent {
   }
 
   onShapeButtonTap(): void {
-    this.httpClient.get(this.SHAPE_URL, { headers: { "Api-Key": this.API_KEY } }).subscribe({
+    this.httpClient.get(this.SHAPE_URL, { headers: { "Api-Key": this.API_KEY, "X-Approov-Quickstart": this.QUICKSTART_ID } }).subscribe({
       next: (response: any) => {
         console.log('Shapes Response => ', response);
         this.message = response.status;

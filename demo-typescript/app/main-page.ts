@@ -5,7 +5,7 @@ import * as HttpModule from '@nativescript/core/http';
 // CHANGE TO v3 FOR APPROOV API PROTECTION
 const VERSION = 'v1';
 
-const HELLO_URL = `https://shapes.approov.io/${VERSION}/hello`;
+const HELLO_URL = `https://shapes.approov.io/hello`;
 const SHAPE_URL = `https://shapes.approov.io/${VERSION}/shapes`;
 
 // COMMENT THE LINE BELOW IF USING APPROOV WITH SECRETS PROTECTION
@@ -13,6 +13,9 @@ const API_KEY = "yXClypapWNHIifHUWmBIyPFAm";
 
 // UNCOMMENT THE LINE BELOW IF USING APPROOV WITH SECRETS PROTECTION
 //const API_KEY = "shapes_api_key_placeholder";
+
+// Tells the Shapes API which quickstart sent the request
+const QUICKSTART_ID = 'quickstart-nativescript/demo-typescript';
 
 // UNCOMMENT FOR APPROOV
 //import { ApproovService } from '@approov/nativescript-approov';
@@ -36,13 +39,13 @@ export function pageLoaded(args: EventData) {
 
 export async function onHelloButtonTap() {
   console.log('Hello Tapped');
-  HttpModule.getJSON<any>({
+  HttpModule.getString({
     method: 'GET',
     url: HELLO_URL,
-    dontFollowRedirects: true
-  }).then((response: any) => {
+    headers: {"Api-Key": API_KEY, "X-Approov-Quickstart": QUICKSTART_ID}
+  }).then((response: string) => {
     console.log('Hello API Success Response => ', response);
-    viewModel.set('message', response.status);
+    viewModel.set('message', response);
     viewModel.set('imageUrl', '~/assets/hello.png');
   }, (error: any) => {
     console.log('Hello API Error Response');
@@ -56,7 +59,7 @@ export async function onShapeButtonTap() {
   HttpModule.getJSON<any>({
     method: 'GET',
     url: SHAPE_URL,
-    headers: {"Api-Key": API_KEY}
+    headers: {"Api-Key": API_KEY, "X-Approov-Quickstart": QUICKSTART_ID}
   }).then((response: any) => {
     console.log('Shapes API Success Response => ', response);
     viewModel.set('message', response.status);

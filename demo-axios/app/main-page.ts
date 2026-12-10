@@ -5,7 +5,7 @@ import axios from 'axios/dist/browser/axios.cjs';
 // CHANGE TO v3 FOR APPROOV API PROTECTION
 const VERSION = 'v1';
 
-const HELLO_URL = `https://shapes.approov.io/${VERSION}/hello`;
+const HELLO_URL = `https://shapes.approov.io/hello`;
 const SHAPE_URL = `https://shapes.approov.io/${VERSION}/shapes`;
 
 // COMMENT THE LINE BELOW IF USING APPROOV WITH SECRETS PROTECTION
@@ -13,6 +13,9 @@ const API_KEY = "yXClypapWNHIifHUWmBIyPFAm";
 
 // UNCOMMENT THE LINE BELOW IF USING APPROOV WITH SECRETS PROTECTION
 //const API_KEY = "shapes_api_key_placeholder";
+
+// Tells the Shapes API which quickstart sent the request
+const QUICKSTART_ID = 'quickstart-nativescript/demo-axios';
 
 // UNCOMMENT FOR APPROOV
 //import { ApproovService } from '@approov/nativescript-approov';
@@ -37,7 +40,8 @@ export function pageLoaded(args: EventData) {
 export async function onHelloButtonTap() {
   axios({
     method: 'GET',
-    url: HELLO_URL
+    url: HELLO_URL,
+    headers: {"Api-Key": API_KEY, "X-Approov-Quickstart": QUICKSTART_ID}
   }).then((response: any) => {
     console.log('Hello API Success Response => ', response);
     viewModel.set('message', response.status);
@@ -53,7 +57,7 @@ export async function onShapeButtonTap() {
   axios({
     method: 'GET',
     url: SHAPE_URL,
-    headers: {"Api-Key": API_KEY}
+    headers: {"Api-Key": API_KEY, "X-Approov-Quickstart": QUICKSTART_ID}
   }).then((response: any) => {
     console.log('Shapes API Success Response => ', response);
     viewModel.set('message', response.data.status);

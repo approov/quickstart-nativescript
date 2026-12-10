@@ -31,7 +31,7 @@ import * as HttpModule from '@nativescript/core/http';
 // CHANGE TO v3 FOR APPROOV API PROTECTION
 const VERSION = 'v1';
 
-const HELLO_URL = `https://shapes.approov.io/${VERSION}/hello`;
+const HELLO_URL = `https://shapes.approov.io/hello`;
 const SHAPE_URL = `https://shapes.approov.io/${VERSION}/shapes`;
 
 // COMMENT THE LINE BELOW IF USING APPROOV WITH SECRETS PROTECTION
@@ -39,6 +39,9 @@ const API_KEY = "yXClypapWNHIifHUWmBIyPFAm";
 
 // UNCOMMENT THE LINE BELOW IF USING APPROOV WITH SECRETS PROTECTION
 //const API_KEY = "shapes_api_key_placeholder";
+
+// Tells the Shapes API which quickstart sent the request
+const QUICKSTART_ID = 'quickstart-nativescript/demo-vue';
 
 export default defineComponent({
   beforeCreate() {
@@ -56,13 +59,14 @@ export default defineComponent({
   },
   methods: {
     onHelloButtonTap() {
-      HttpModule.getJSON<any>({
+      HttpModule.getString({
         method: 'GET',
-        url: HELLO_URL
+        url: HELLO_URL,
+        headers: {"Api-Key": API_KEY, "X-Approov-Quickstart": QUICKSTART_ID}
       })
-      .then((response: any) => {
+      .then((response: string) => {
         console.log('Hello API Success Response => ', response);
-        this.message = response.status;
+        this.message = response;
         this.imageUrl = '~/assets/hello.png';
       })
       .catch((error: any) => {
@@ -75,7 +79,7 @@ export default defineComponent({
       HttpModule.getJSON<any>({
         method: 'GET',
         url: SHAPE_URL,
-        headers: {"Api-Key": API_KEY}
+        headers: {"Api-Key": API_KEY, "X-Approov-Quickstart": QUICKSTART_ID}
       })
       .then((resp: any) => resp.shape ? resp : Promise.reject(resp))
       .then((response: any) => {
