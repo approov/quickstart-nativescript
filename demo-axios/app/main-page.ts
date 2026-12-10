@@ -1,8 +1,7 @@
-import { EventData, fromObject, Observable, Page } from '@nativescript/core';
+import { EventData, Page } from '@nativescript/core';
 import axios from 'axios/dist/browser/axios.cjs';
-import { Graphic, headerOf, Reply, TIMEOUT_MS } from './shapes/outcome';
-import * as requests from './shapes/requests';
-import type { State } from './shapes/requests';
+import { headerOf, Reply, TIMEOUT_MS } from './shapes/outcome';
+import { createShapesScreen } from './shapes/screen';
 
 // CHANGE TO v3 FOR APPROOV API PROTECTION
 const VERSION = 'v1';
@@ -44,44 +43,15 @@ function sendRequest(url: string): Promise<Reply> {
   }));
 }
 
-let viewModel: Observable;
-let shown = false;
-
-// Shows the last result in the page until the new screen replaces it
-function show(state: State) {
-  const outcome = state.outcome;
-  if (outcome) {
-    viewModel.set('message', [outcome.pill, outcome.code, outcome.title, outcome.body].filter((part) => part).join(' · '));
-    viewModel.set('imageUrl', imageOf(outcome.graphic));
-  }
-}
-
-function imageOf(graphic: string): string {
-  if (graphic === Graphic.HELLO || [Graphic.CIRCLE, Graphic.SQUARE, Graphic.TRIANGLE, Graphic.RECTANGLE].indexOf(graphic) >= 0) {
-    return `~/assets/${graphic}.png`;
-  }
-  return '~/assets/confused.png';
-}
-
 // Event handler for Page 'loaded' event attached in main-page.xml
 export function pageLoaded(args: EventData) {
   const page = <Page>args.object;
-  viewModel = fromObject({
-    imageUrl: '~/assets/approov.png',
-    message: 'Tap Hello to Start...',
-  });
-  page.bindingContext = viewModel;
-  if (!shown) {
-    shown = true;
-    requests.subscribe(show);
+  if (!page.content) {
+    page.content = createShapesScreen({
+      subtitle: 'NativeScript · axios',
+      helloUrl: HELLO_URL,
+      shapesUrl: SHAPE_URL,
+      send: sendRequest,
+    });
   }
-  show(requests.getState());
-}
-
-export function onHelloButtonTap() {
-  requests.startRequest('hello', HELLO_URL, sendRequest);
-}
-
-export function onShapeButtonTap() {
-  requests.startRequest('shape', SHAPE_URL, sendRequest);
 }

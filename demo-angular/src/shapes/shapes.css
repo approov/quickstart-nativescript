@@ -1,0 +1,304 @@
+/*
+ * The Shapes screen, from the Shapes spec tokens (tokens.css) and reference
+ * styles (components/bundle.css), in NativeScript CSS. NativeScript sets
+ * ns-light or ns-dark on the root view from the system setting.
+ * The same file is in each demo app.
+ */
+
+.ns-light {
+  --canvas: #faf9f6;
+  --surface: #ffffff;
+  --surface-sunken: #ecebe5;
+  --line: #e4e1d8;
+  --line-strong: #8c887e;
+  --ink: #16161a;
+  --ink-muted: #55555f;
+  --ink-faint: #6b6b74;
+  --status-ok: #0b7a53;
+  --status-error: #c42b23;
+  --status-network: #9a5a06;
+  --on-status: #ffffff;
+  --action-primary: #16161a;
+  --on-action-primary: #faf9f6;
+}
+
+.ns-dark {
+  --canvas: #111114;
+  --surface: #1c1c21;
+  --surface-sunken: #26262c;
+  --line: #2e2e35;
+  --line-strong: #6e6e78;
+  --ink: #f1efe9;
+  --ink-muted: #a3a3ad;
+  --ink-faint: #8a8a94;
+  --status-ok: #0b7a53;
+  --status-error: #c42b23;
+  --status-network: #9a5a06;
+  --on-status: #ffffff;
+  --action-primary: #f1efe9;
+  --on-action-primary: #111114;
+}
+
+/* Text follows the user's text size on iOS too */
+.sa-page,
+.sa-root {
+  ios-a11y-adjusts-font-size: true;
+  background-color: var(--canvas);
+  color: var(--ink);
+}
+
+/* space-5 gutter inside the safe area */
+.sa-column {
+  padding: 20 0;
+}
+
+.sa-header {
+  padding: 0 20;
+}
+
+.sa-title {
+  font-size: 28;
+  font-weight: 600;
+  letter-spacing: -0.014;
+  color: var(--ink);
+}
+
+.sa-subtitle {
+  margin-top: 4;
+  font-size: 15;
+  color: var(--ink-muted);
+}
+
+.sa-prot {
+  margin-top: 16;
+  padding: 0 20;
+}
+
+.sa-prot-top {
+  margin-bottom: 8;
+}
+
+.sa-prot-label {
+  font-size: 13;
+  font-weight: 600;
+  color: var(--ink);
+  vertical-align: bottom;
+}
+
+.sa-prot-path {
+  font-family: Menlo, monospace;
+  font-size: 12;
+  color: var(--ink-faint);
+  vertical-align: bottom;
+}
+
+.sa-seg {
+  height: 32;
+  padding: 0 6;
+}
+
+.sa-seg-first {
+  border-radius: 16 4 4 16;
+}
+
+.sa-seg-middle {
+  border-radius: 4;
+}
+
+.sa-seg-last {
+  border-radius: 4 16 16 4;
+}
+
+.sa-seg-on {
+  background-color: var(--action-primary);
+  color: var(--on-action-primary);
+  border-width: 0;
+}
+
+.sa-seg-off {
+  background-color: var(--surface-sunken);
+  color: var(--ink-muted);
+  border-width: 1;
+  border-color: var(--line);
+}
+
+.sa-seg-label {
+  font-size: 13;
+}
+
+.sa-seg-on .sa-seg-label {
+  font-weight: 600;
+  color: var(--on-action-primary);
+}
+
+.sa-seg-off .sa-seg-label {
+  font-weight: normal;
+  color: var(--ink-muted);
+}
+
+.sa-seg-tick {
+  margin-right: 5;
+}
+
+.sa-prot-note {
+  margin-top: 8;
+  font-size: 13;
+  color: var(--ink-muted);
+}
+
+.sa-stage {
+  padding: 24 20 16;
+}
+
+.sa-stage-caption {
+  margin-top: 12;
+  font-size: 13;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.sa-toast {
+  margin-bottom: 8;
+  padding: 8 14;
+  border-radius: 999;
+  background-color: var(--action-primary);
+  color: var(--on-action-primary);
+  font-size: 13;
+  font-weight: 600;
+}
+
+.sa-card-scroll {
+  margin: 16 20 0;
+}
+
+.sa-card {
+  padding: 16;
+  background-color: var(--surface);
+  border-width: 1;
+  border-color: var(--line);
+  border-radius: 16;
+}
+
+.sa-card-meta {
+  margin-bottom: 8;
+}
+
+.sa-pill {
+  padding: 3 7;
+  border-radius: 6;
+  font-family: Menlo, monospace;
+  font-size: 13;
+  font-weight: 600;
+  color: var(--on-status);
+}
+
+.sa-pill-ok {
+  background-color: var(--status-ok);
+}
+
+.sa-pill-error {
+  background-color: var(--status-error);
+}
+
+.sa-pill-network {
+  background-color: var(--status-network);
+}
+
+.sa-code {
+  font-family: Menlo, monospace;
+  font-size: 13;
+  color: var(--ink-faint);
+}
+
+.sa-card-code {
+  margin-left: 8;
+}
+
+.sa-card-title {
+  font-size: 17;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sa-card-body {
+  margin-top: 8;
+  font-size: 15;
+  line-height: 4;
+  color: var(--ink-muted);
+}
+
+.sa-hint {
+  margin-top: 12;
+  padding-top: 12;
+  border-top-width: 1;
+  border-color: var(--line);
+}
+
+.sa-hint-label {
+  margin-bottom: 4;
+  font-size: 13;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sa-hint-text {
+  font-size: 15;
+  line-height: 4;
+  color: var(--ink-muted);
+}
+
+.sa-card-foot {
+  margin-top: 12;
+}
+
+/* a 48 touch target around the 36 copy button */
+.sa-copy-target {
+  width: 48;
+  height: 48;
+  margin: -6 -6 -6 0;
+}
+
+.sa-copy {
+  width: 36;
+  height: 36;
+  border-radius: 12;
+  background-color: var(--surface-sunken);
+}
+
+.sa-actions {
+  padding: 20 20 0;
+}
+
+.sa-btn {
+  height: 52;
+  border-radius: 26;
+  border-width: 1.5;
+  padding: 0 16;
+}
+
+.sa-btn-secondary {
+  background-color: transparent;
+  border-color: var(--line-strong);
+}
+
+.sa-btn-primary {
+  background-color: var(--action-primary);
+  border-color: var(--action-primary);
+}
+
+.sa-btn-label {
+  font-size: 17;
+  font-weight: 600;
+}
+
+.sa-btn-secondary .sa-btn-label {
+  color: var(--ink);
+}
+
+.sa-btn-primary .sa-btn-label {
+  color: var(--on-action-primary);
+}
+
+.sa-spinner {
+  margin-right: 8;
+}

@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpResponse } from '@angular/common/http';
-import { Graphic, Outcome, Reply, TIMEOUT_MS } from '../shapes/outcome';
-import * as requests from '../shapes/requests';
+import { ContentView, EventData } from '@nativescript/core';
+import { Reply, TIMEOUT_MS } from '../shapes/outcome';
+import { createShapesScreen } from '../shapes/screen';
 
 @Component({
   selector: 'ns-app',
@@ -24,30 +25,7 @@ export class AppComponent {
   // Tells the Shapes API which quickstart sent the request
   readonly QUICKSTART_ID = 'quickstart-nativescript/demo-angular';
 
-  message = 'Tap Hello to Start...';
-  imageUrl = '~/assets/approov.png';
-
   constructor(private httpClient: HttpClient) {
-    // shows the last result until the new screen replaces it
-    requests.subscribe((state) => {
-      if (state.outcome) {
-        this.show(state.outcome);
-      }
-    });
-  }
-
-  show(outcome: Outcome): void {
-    this.message = [outcome.pill, outcome.code, outcome.title, outcome.body].filter((part) => part).join(' · ');
-    const shape = [Graphic.HELLO, Graphic.CIRCLE, Graphic.SQUARE, Graphic.TRIANGLE, Graphic.RECTANGLE].indexOf(outcome.graphic) >= 0;
-    this.imageUrl = shape ? `~/assets/${outcome.graphic}.png` : '~/assets/confused.png';
-  }
-
-  onHelloButtonTap(): void {
-    requests.startRequest('hello', this.HELLO_URL, (url) => this.sendRequest(url));
-  }
-
-  onShapeButtonTap(): void {
-    requests.startRequest('shape', this.SHAPE_URL, (url) => this.sendRequest(url));
   }
 
   // Sends one GET request with HttpClient. The body is read as text whatever
@@ -79,5 +57,21 @@ export class AppComponent {
         },
       });
     });
+  }
+
+  onLoaded(args: EventData | Event): void {
+    const host = (args as EventData).object as ContentView;
+    if (host.page) {
+      host.page.actionBarHidden = true;
+      host.page.className = 'sa-page';
+    }
+    if (!host.content) {
+      host.content = createShapesScreen({
+        subtitle: 'NativeScript Angular · HttpClient',
+        helloUrl: this.HELLO_URL,
+        shapesUrl: this.SHAPE_URL,
+        send: (url) => this.sendRequest(url),
+      });
+    }
   }
 }

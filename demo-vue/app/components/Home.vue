@@ -1,22 +1,6 @@
 <template>
   <Frame>
-    <Page actionBarHidden="true">
-      <GridLayout rows="auto,*,auto" columns="*" height="100%">
-        <Label text="Approov Shapes (Vue)" class="heading" row="0"></Label>
-        <!-- Image Container -->
-        <StackLayout orientation="vertical" horizontalAlignment="center" verticalAlignment="center" row="1">
-          <Image :src="imageUrl"></Image>
-
-          <Label :text="message" textWrap="true" class="text-center sub-text"></Label>
-        </StackLayout>
-        <FlexboxLayout col="0" row="2" justifyContent="space-around" margin="20">
-          <!-- Buttons -->
-          <Button text="Hello" @tap="onHelloButtonTap()" class="-primary -rounded-lg" padding="5"></Button>
-          <Button text="Shape" @tap="onShapeButtonTap()" class="-primary -rounded-lg" padding="5"></Button>
-        </FlexboxLayout>
-      </GridLayout>
-
-    </Page>
+    <Page actionBarHidden="true" class="sa-page" @loaded="onPageLoaded"></Page>
   </Frame>
 </template>
 
@@ -26,11 +10,9 @@
 //import { ApproovService } from '@approov/nativescript-approov';
 
 import { defineComponent } from 'nativescript-vue';
-import { Http, HttpResponse } from '@nativescript/core';
+import { EventData, Http, HttpResponse, Page } from '@nativescript/core';
 import { headerOf, Reply, TIMEOUT_MS } from '../shapes/outcome';
-import { Graphic } from '../shapes/outcome';
-import type { Outcome } from '../shapes/outcome';
-import * as requests from '../shapes/requests';
+import { createShapesScreen } from '../shapes/screen';
 
 // CHANGE TO v3 FOR APPROOV API PROTECTION
 const VERSION = 'v1';
@@ -74,31 +56,17 @@ export default defineComponent({
     // UNCOMMENT FOR APPROOV WITH SECRETS PROTECTION
     //ApproovService.addSubstitutionHeader("Api-Key", "");
   },
-  data() {
-    return {
-      message: 'Tap Hello to Start...',
-      imageUrl: '~/assets/approov.png',
-    }
-  },
-  mounted() {
-    // shows the last result until the new screen replaces it
-    requests.subscribe((state) => {
-      if (state.outcome) {
-        this.show(state.outcome);
-      }
-    });
-  },
   methods: {
-    show(outcome: Outcome) {
-      this.message = [outcome.pill, outcome.code, outcome.title, outcome.body].filter((part) => part).join(' · ');
-      const shape = [Graphic.HELLO, Graphic.CIRCLE, Graphic.SQUARE, Graphic.TRIANGLE, Graphic.RECTANGLE].indexOf(outcome.graphic) >= 0;
-      this.imageUrl = shape ? `~/assets/${outcome.graphic}.png` : '~/assets/confused.png';
-    },
-    onHelloButtonTap() {
-      requests.startRequest('hello', HELLO_URL, sendRequest);
-    },
-    onShapeButtonTap() {
-      requests.startRequest('shape', SHAPE_URL, sendRequest);
+    onPageLoaded(args: EventData) {
+      const page = args.object as Page;
+      if (!page.content) {
+        page.content = createShapesScreen({
+          subtitle: 'NativeScript Vue · Http',
+          helloUrl: HELLO_URL,
+          shapesUrl: SHAPE_URL,
+          send: sendRequest,
+        });
+      }
     },
   },
 });

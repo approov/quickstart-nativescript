@@ -255,11 +255,6 @@
   resolved "https://registry.yarnpkg.com/@nativescript/ios/-/ios-9.1.1.tgz#4be5f3c99d9fa8111ff01749d2c505458426dd49"
   integrity sha512-xgSo3sRJinexjcbcKUz7N+Wz6M53+mf8oQaTvekPWVeHG0E8WvS9S7cnkU7IYzTpyBwR5h6z9m7RfTYv9iAvOw==
 
-"@nativescript/theme@^3.1.0":
-  version "3.1.0"
-  resolved "https://registry.yarnpkg.com/@nativescript/theme/-/theme-3.1.0.tgz#53a80f6282bec62402979562ef2068420a0f62b1"
-  integrity sha512-LTo0k/1HbwuFl9vTNfeOFtHuXf/BEVKROeaLZJbHX8U6DoUc+VprF46v6E9EFALOOPgxsgAJFtnEdOFDa26Ogw==
-
 "@nativescript/types-android@9.0.0":
   version "9.0.0"
   resolved "https://registry.yarnpkg.com/@nativescript/types-android/-/types-android-9.0.0.tgz#60cf1f892e05ba64f193a7ab014ffeddcb459736"
