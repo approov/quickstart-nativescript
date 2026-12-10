@@ -1,19 +1,18 @@
 {
   "compilerOptions": {
     "strict": true,
-    "target": "es2017",
+    "target": "ES2020",
     "module": "esnext",
-    "moduleResolution": "node",
-    "lib": ["dom", "es2017"],
+    "moduleResolution": "bundler",
+    "lib": ["dom", "ESNext"],
     "sourceMap": true,
     "noEmitHelpers": true,
     "importHelpers": true,
-    "baseUrl": ".",
     "paths": {
-      "~/*": ["app/*"],
-      "@/*": ["app/*"]
+      "~/*": ["./app/*"],
+      "@/*": ["./app/*"]
     },
-    "typeRoots": ["types"],
+    "typeRoots": ["./types", "./node_modules/@types"],
     "types": ["node"],
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,

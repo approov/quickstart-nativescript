@@ -3,8 +3,8 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'ns-app',
-  moduleId: module.id,
-  templateUrl: './app.component.html'
+  templateUrl: './app.component.html',
+  standalone: false,
 })
 export class AppComponent {
   readonly imageBaseUrl = '~/assets/';

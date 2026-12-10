@@ -1,6 +1,6 @@
 import { Application, EventData, Page } from '@nativescript/core';
 import * as Observable from '@nativescript/core/data/observable';
-import axios from 'axios/dist/axios';
+import axios from 'axios/dist/browser/axios.cjs';
 
 // CHANGE TO v3 FOR APPROOV API PROTECTION
 const VERSION = 'v1';
