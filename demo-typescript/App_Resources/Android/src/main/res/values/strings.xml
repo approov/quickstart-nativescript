@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The name under the app icon -->
+    <string name="app_name">Shapes</string>
+    <string name="title_activity_kimera">Shapes</string>
+</resources>

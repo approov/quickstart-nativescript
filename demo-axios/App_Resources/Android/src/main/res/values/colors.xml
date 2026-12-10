@@ -11,4 +11,10 @@
 
     <!-- this is unused in the default themes, so we might want to remove it? -->
     <!-- <color name="ns_blue">#272734</color> -->
+
+    <!-- The Shapes canvas colour, behind the app while it starts -->
+    <color name="canvas">#FAF9F6</color>
+
+    <!-- The background of the adaptive app icon -->
+    <color name="ic_launcher_background">#16161A</color>
 </resources>
