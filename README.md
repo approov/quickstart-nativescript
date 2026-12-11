@@ -179,7 +179,7 @@ The config string tells the Approov SDK which account your app belongs to, and h
 <details>
 <summary>Why in main-page.ts</summary>
 
-The line runs once, when the app loads the page, before you can tap a button. A request sent before Approov is initialized goes out without an Approov token. Settings such as secure string headers go straight after `initialize`, as you will see in step 8.
+The lines run when the app loads the page, before you can tap a button. A request sent before Approov is initialized goes out without an Approov token. Settings such as secure string headers go straight after `initialize`, as you will see in step 8.
 </details>
 
 <picture>
@@ -187,9 +187,9 @@ The line runs once, when the app loads the page, before you can tap a button. A 
   <img alt="Step 6 of 8, set up Approov. Changes: run the app, terminal." src="readme-images/step-6-light.svg">
 </picture>
 
-### Build the app with Approov
+### Run the app with Approov
 
-The plugin has native code, so the app must be built again. Stop `ns run` with Ctrl+C, then start it again:
+The plugin has native code, so the app must be built again with it. `ns run` does this by itself when you add a plugin: its output shows `Project successfully built` after step 2. If `ns run` is not running, start it again:
 
 ```sh
 ns run android    # or: ns run ios
@@ -299,7 +299,7 @@ The card under the shape says what went wrong. Tap the copy button to copy the r
 
 | The card shows | Check |
 |---|---|
-| `token_missing` | Step 5 is done with your config string, you built the app again in step 6, and `approov api -list` shows `shapes.approov.io` (step 3). |
+| `token_missing` | Step 5 is done with your config string, `ns run` built the app again after step 2 (step 6), and `approov api -list` shows `shapes.approov.io` (step 3). |
 | `token_signature_invalid` | The device failed Approov's checks. Check step 4 (Android) or the `forcepass` command in step 6 (iOS simulator), and wait 30 seconds after it. |
 | `api_key_invalid` | In step 8, check the `secstrings` command and the `STEP 8` line. |
 | Not sent, with an ARC | Approov stopped the request. Send the ARC to support, or [decode it](https://docs.approov.io/app-integration/frontend/attestation/#decoding-an-attestation-response-code). |
