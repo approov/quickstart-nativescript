@@ -78,7 +78,7 @@ Leave `ns run` running. It reloads the app each time you save a change in `app`.
 <details>
 <summary>The other demo apps</summary>
 
-The repo has the same app three more times, with other ways to send requests. Each has the same `STEP` markers, so you can follow this tutorial in any of them. Only the file names change:
+The repo has the same app three more times, with other ways to send requests. Each has the same `STEP` markers, so you can follow this tutorial in any of them. Run the commands in that app's folder. Only the file names change:
 
 | App | Sends requests with | `STEP 5` and `STEP 8` lines | `VERSION` and `API_KEY` |
 | --- | --- | --- | --- |
