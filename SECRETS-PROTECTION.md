@@ -38,7 +38,7 @@ ApproovService.addSubstitutionHeader("your-header", "");
 
 With this in place Approov should replace the `your-secret-name` with `your-secret-value` as required when the app passes attestation. Since the mapping lookup is performed on the secret name you have the flexibility of providing different secrets on different API calls, even if they are passed with the same header name.
 
-You can see a [worked example](https://github.com/approov/quickstart-nativescript/blob/main/SHAPES-EXAMPLE.md#shapes-app-with-secrets-protection) for the Shapes app.
+You can see a [worked example](https://github.com/approov/quickstart-nativescript/blob/main/README.md#runtime-secrets) for the Shapes app.
 
 If the secret value is provided as a parameter in a URL query string with the name `your-param` then it is necessary to notify Approov that the query parameter is subject to substitution. You are recommended to make this call just after Approov initialization:
 
@@ -138,11 +138,11 @@ Please pay attention to [NativeScript Android app releasing](https://docs.native
 ### iOS
 These are available in your Apple development account portal. Go to the initial screen showing program resources:
 
-![Apple Program Resources](images/program-resources.png)
+![Apple Program Resources](readme-images/program-resources.png)
 
 Click on `Certificates` and you will be presented with the full list of development and distribution certificates for the account. Click on the certificate being used to sign applications from your particular Xcode installation and you will be presented with the following dialog:
 
-![Download Certificate](images/download-cert.png)
+![Download Certificate](readme-images/download-cert.png)
 
 Now click on the `Download` button and a file with a `.cer` extension is downloaded, e.g. `development.cer`. Add it to Approov with:
 

@@ -32,11 +32,11 @@ Please pay attention to [NativeScript Android app releasing](https://docs.native
 ### iOS
 These are available in your Apple development account portal. Go to the initial screen showing program resources:
 
-![Apple Program Resources](images/program-resources.png)
+![Apple Program Resources](readme-images/program-resources.png)
 
 Click on `Certificates` and you will be presented with the full list of development and distribution certificates for the account. Click on the certificate being used to sign applications from your particular Xcode installation and you will be presented with the following dialog:
 
-![Download Certificate](images/download-cert.png)
+![Download Certificate](readme-images/download-cert.png)
 
 Now click on the `Download` button and a file with a `.cer` extension is downloaded, e.g. `development.cer`. Add it to Approov with:
 
