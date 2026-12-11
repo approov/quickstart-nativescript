@@ -299,7 +299,7 @@ The card under the shape says what went wrong. Tap the copy button to copy the r
 
 | The card shows | Check |
 |---|---|
-| `token_missing` | Step 5 is done with your config string, `ns run` built the app again after step 2 (step 6), and `approov api -list` shows `shapes.approov.io` (step 3). Ignore the card's hint to call `setUseApproovStatusIfNoToken(true)`: this plugin does not have that method. |
+| `token_missing` | Step 5 is done with your config string, you stopped and started `ns run` in step 6, so Approov started before the first request, and `approov api -list` shows `shapes.approov.io` (step 3). Ignore the card's hint to call `setUseApproovStatusIfNoToken(true)`: this plugin does not have that method. |
 | `token_signature_invalid` | The device failed Approov's checks. Check step 4 (Android) or the `forcepass` command in step 6 (iOS simulator), and wait 30 seconds after it. |
 | `api_key_invalid` | In step 8, check the `secstrings` command and the `STEP 8` line. |
 | Not sent, with an ARC | Approov stopped the request. Send the ARC to support, or [decode it](https://docs.approov.io/app-integration/frontend/attestation/#decoding-an-attestation-response-code). |
