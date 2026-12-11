@@ -2,7 +2,7 @@ import { NgModule, NO_ERRORS_SCHEMA } from '@angular/core';
 import { AppComponent } from './app.component';
 import { NativeScriptHttpClientModule, NativeScriptModule } from '@nativescript/angular';
 
-// UNCOMMENT FOR APPROOV
+// *** STEP 5: UNCOMMENT THE LINE BELOW TO ADD APPROOV ***
 //import { ApproovService } from '@approov/nativescript-approov';
 
 @NgModule({
@@ -23,10 +23,10 @@ import { NativeScriptHttpClientModule, NativeScriptModule } from '@nativescript/
 })
 export class AppModule {
   constructor() {
-    // UNCOMMENT FOR APPROOV
+    // *** STEP 5: UNCOMMENT THE LINE BELOW AND ADD YOUR CONFIG STRING ***
     //ApproovService.initialize("<enter-your-config-string-here>");
 
-    // UNCOMMENT FOR APPROOV WITH SECRETS PROTECTION
+    // *** STEP 8: UNCOMMENT THE LINE BELOW TO PROTECT THE API KEY ***
     //ApproovService.addSubstitutionHeader("Api-Key", "");
   }
 }
