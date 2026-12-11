@@ -10,17 +10,14 @@ import { createShapesScreen } from '../shapes/screen';
   standalone: false,
 })
 export class AppComponent {
-  // CHANGE TO v3 FOR APPROOV API PROTECTION
+  // STEP 7: change v1 to v3. STEP 8: change back to v1.
   readonly VERSION = 'v1';
 
   readonly HELLO_URL = `https://shapes.approov.io/hello`;
   readonly SHAPE_URL = `https://shapes.approov.io/${this.VERSION}/shapes`;
 
-  // COMMENT THE LINE BELOW IF USING APPROOV WITH SECRETS PROTECTION
+  // STEP 8: replace the API key with shapes_api_key_placeholder
   readonly API_KEY = "yXClypapWNHIifHUWmBIyPFAm";
-
-  // UNCOMMENT THE LINE BELOW IF USING APPROOV WITH SECRETS PROTECTION
-  //readonly API_KEY = "shapes_api_key_placeholder";
 
   // Tells the Shapes API which quickstart sent the request
   readonly QUICKSTART_ID = 'quickstart-nativescript/demo-angular';

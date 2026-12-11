@@ -6,7 +6,7 @@
 
 <script lang="ts">
 
-// UNCOMMENT FOR APPROOV
+// *** STEP 5: UNCOMMENT THE LINE BELOW TO ADD APPROOV ***
 //import { ApproovService } from '@approov/nativescript-approov';
 
 import { defineComponent } from 'nativescript-vue';
@@ -14,17 +14,14 @@ import { EventData, Http, HttpResponse, Page } from '@nativescript/core';
 import { headerOf, Reply, TIMEOUT_MS } from '../shapes/outcome';
 import { createShapesScreen } from '../shapes/screen';
 
-// CHANGE TO v3 FOR APPROOV API PROTECTION
+// STEP 7: change v1 to v3. STEP 8: change back to v1.
 const VERSION = 'v1';
 
 const HELLO_URL = `https://shapes.approov.io/hello`;
 const SHAPE_URL = `https://shapes.approov.io/${VERSION}/shapes`;
 
-// COMMENT THE LINE BELOW IF USING APPROOV WITH SECRETS PROTECTION
+// STEP 8: replace the API key with shapes_api_key_placeholder
 const API_KEY = "yXClypapWNHIifHUWmBIyPFAm";
-
-// UNCOMMENT THE LINE BELOW IF USING APPROOV WITH SECRETS PROTECTION
-//const API_KEY = "shapes_api_key_placeholder";
 
 // Tells the Shapes API which quickstart sent the request
 const QUICKSTART_ID = 'quickstart-nativescript/demo-vue';
@@ -50,10 +47,10 @@ function sendRequest(url: string): Promise<Reply> {
 
 export default defineComponent({
   beforeCreate() {
-    // UNCOMMENT FOR APPROOV
+    // *** STEP 5: UNCOMMENT THE LINE BELOW AND ADD YOUR CONFIG STRING ***
     //ApproovService.initialize("<enter-your-config-string-here>");
 
-    // UNCOMMENT FOR APPROOV WITH SECRETS PROTECTION
+    // *** STEP 8: UNCOMMENT THE LINE BELOW TO PROTECT THE API KEY ***
     //ApproovService.addSubstitutionHeader("Api-Key", "");
   },
   methods: {
