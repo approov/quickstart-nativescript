@@ -50,10 +50,10 @@ export class AppModule {
 
 ### Vue Initialization
 
-For a Vue app you should place the initialization call in the `beforeCreate` of the components that can be initially shown in the app`:
+For a Vue app you should place the initialization call in the `beforeCreate` of the components that can be initially shown in the app:
 
 ```Javascript
-export default Vue.extend({
+export default defineComponent({
   beforeCreate() {
      ApproovService.initialize("<enter-your-config-string-here>");
   }
