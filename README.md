@@ -189,7 +189,7 @@ The lines run when the app loads the page, before you can tap a button. A reques
 
 ### Run the app with Approov
 
-The plugin has native code, so the app must be built again with it. `ns run` does this by itself when you add a plugin: its output shows `Project successfully built` after step 2. If `ns run` is not running, start it again:
+The plugin has native code, so the app must be built again with it. Stop `ns run` with Ctrl+C and start it again, so Approov starts before the app sends its first request:
 
 ```sh
 ns run android    # or: ns run ios
