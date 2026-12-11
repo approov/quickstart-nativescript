@@ -13,8 +13,10 @@ Note that for Android the minimum supported version is 5.1 (SDK level 22). For i
 Add the Approov plugin to your existing App with the following command:
 
 ```
-ns plugin add @approov/nativescript-approov
+ns plugin add @approov/nativescript-approov@3.2.2
 ```
+
+Use version 3.2.2, the latest release that works. Version 3.2.3 on npm is missing its JavaScript files, so an app that imports it does not build. Version 3.2.2 includes the Approov SDK 3.2.0 for Android and iOS.
 
 ## ACTIVATING APPROOV
 

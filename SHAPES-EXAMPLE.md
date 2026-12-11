@@ -84,8 +84,10 @@ This endpoint is protected with an API key that is built into the code, and ther
 In a shell terminal in the `demo-typescript` directory, type the following command to install the Approov plugin:
 
 ```
-ns plugin add @approov/nativescript-approov
+ns plugin add @approov/nativescript-approov@3.2.2
 ```
+
+This guide uses version 3.2.2 of the plugin. Version 3.2.3 on npm is missing its JavaScript files, so an app that imports it does not build.
 
 ## ENSURE THE SHAPES API IS ADDED
 
