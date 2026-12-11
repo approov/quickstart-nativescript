@@ -1,21 +1,7 @@
 <template>
-  <Page actionBarHidden="true">
-    <GridLayout rows="auto,*,auto" columns="*" height="100%">
-      <Label text="Approov Shapes (Vue)" class="heading" row="0"></Label>
-      <!-- Image Container -->
-      <StackLayout orientation="vertical" horizontalAlignment="center" verticalAlignment="center" row="1">
-        <Image :src="imageUrl"></Image>
-
-        <Label :text="message" textWrap="true" class="text-center sub-text"></Label>
-      </StackLayout>
-      <FlexboxLayout col="0" row="2" justifyContent="space-around" margin="20">
-        <!-- Buttons -->
-        <Button text="Hello" @tap="onHelloButtonTap()" class="-primary -rounded-lg" padding="5"></Button>
-        <Button text="Shape" @tap="onShapeButtonTap()" class="-primary -rounded-lg" padding="5"></Button>
-      </FlexboxLayout>
-    </GridLayout>
-
-  </Page>
+  <Frame>
+    <Page actionBarHidden="true" class="sa-page" @loaded="onPageLoaded"></Page>
+  </Frame>
 </template>
 
 <script lang="ts">
@@ -23,13 +9,15 @@
 // UNCOMMENT FOR APPROOV
 //import { ApproovService } from '@approov/nativescript-approov';
 
-import Vue from "nativescript-vue";
-import * as HttpModule from '@nativescript/core/http';
+import { defineComponent } from 'nativescript-vue';
+import { EventData, Http, HttpResponse, Page } from '@nativescript/core';
+import { headerOf, Reply, TIMEOUT_MS } from '../shapes/outcome';
+import { createShapesScreen } from '../shapes/screen';
 
 // CHANGE TO v3 FOR APPROOV API PROTECTION
 const VERSION = 'v1';
 
-const HELLO_URL = `https://shapes.approov.io/${VERSION}/hello`;
+const HELLO_URL = `https://shapes.approov.io/hello`;
 const SHAPE_URL = `https://shapes.approov.io/${VERSION}/shapes`;
 
 // COMMENT THE LINE BELOW IF USING APPROOV WITH SECRETS PROTECTION
@@ -38,7 +26,29 @@ const API_KEY = "yXClypapWNHIifHUWmBIyPFAm";
 // UNCOMMENT THE LINE BELOW IF USING APPROOV WITH SECRETS PROTECTION
 //const API_KEY = "shapes_api_key_placeholder";
 
-export default Vue.extend({
+// Tells the Shapes API which quickstart sent the request
+const QUICKSTART_ID = 'quickstart-nativescript/demo-vue';
+
+// Sends one GET request with the Http module. The reply is read whatever its
+// status; the promise rejects only when no response came back.
+function sendRequest(url: string): Promise<Reply> {
+  return Http.request({
+    method: 'GET',
+    url: url,
+    headers: { 'Api-Key': API_KEY, 'X-Approov-Quickstart': QUICKSTART_ID },
+    timeout: TIMEOUT_MS,
+  }).then((response: HttpResponse) => {
+    let body: string | null = null;
+    try {
+      body = response.content ? response.content.toString() : null;
+    } catch (e) {
+      // a body that is not text counts as no body
+    }
+    return { status: response.statusCode, body: body, requestIdHeader: headerOf(response.headers, 'X-Request-ID') };
+  });
+}
+
+export default defineComponent({
   beforeCreate() {
     // UNCOMMENT FOR APPROOV
     //ApproovService.initialize("<enter-your-config-string-here>");
@@ -46,47 +56,18 @@ export default Vue.extend({
     // UNCOMMENT FOR APPROOV WITH SECRETS PROTECTION
     //ApproovService.addSubstitutionHeader("Api-Key", "");
   },
-  data() {
-    return {
-      message: 'Tap Hello to Start...',
-      imageUrl: '~/assets/approov.png',
-    }
-  },
   methods: {
-    onHelloButtonTap() {
-      HttpModule.getJSON<any>({
-        method: 'GET',
-        url: HELLO_URL
-      })
-      .then((response) => {
-        console.log('Hello API Success Response => ', response);
-        this.message = response.status;
-        this.imageUrl = '~/assets/hello.png';
-      })
-      .catch((error) => {
-        console.log('Hello API Error Response => ', error);
-        this.message = `Error: ${error.statusCode}, Message: ${error.reason}`;
-        this.imageUrl = '~/assets/confused.png';
-      });
-    },
-    onShapeButtonTap() {
-      HttpModule.getJSON<any>({
-        method: 'GET',
-        url: SHAPE_URL,
-        headers: {"Api-Key": API_KEY}
-      })
-      .then((resp) => resp.shape ? resp : Promise.reject(resp))
-      .then((response) => {
-        console.log('Shapes API Success Response => ', response);
-        this.message = response.status;
-        this.imageUrl = `~/assets/${response.shape.toLowerCase()}.png`;
-      })
-      .catch((err) => {
-        console.log('Shapes API Error Response => ', err);
-        this.message = `Error: ${err.statusCode}, Message: ${err.reason}`;
-        this.imageUrl = '~/assets/confused.png';
-      });
+    onPageLoaded(args: EventData) {
+      const page = args.object as Page;
+      if (!page.content) {
+        page.content = createShapesScreen({
+          subtitle: 'NativeScript Vue · Http',
+          helloUrl: HELLO_URL,
+          shapesUrl: SHAPE_URL,
+          send: sendRequest,
+        });
+      }
     },
   },
-})
+});
 </script>

@@ -4,10 +4,9 @@ This quickstart is written specifically for Android and iOS apps that are implem
 
 ## WHAT YOU WILL NEED
 * Access to a trial or paid Approov account
-* [`NativeScript`](https://docs.nativescript.org/), version 8.4.1 is used in this guide. Follow the instructions to [setup your system](https://docs.nativescript.org/environment-setup.html) as NativeScript has various dependencies on which it relies. Note that when installing Python 2.x on a modern MacOS machine, install Python 2.7 directly and do not follow the advice on using a symbolic link to the Python3 installation, as this seems to lead to complaints from `xcode-select` and the Xcode command line tools.
-* [Android Studio](https://developer.android.com/studio) installed (version Hedgehog 2023.1.1 is used in this guide) if you will build the Android app. Note that the `ANDROID_HOME` value must be properly defined to allow building.
-* [Xcode](https://developer.apple.com/xcode/) installed (version 15.1 is used in this guide) to build iOS version of application
-* [Cocoapods](https://cocoapods.org) installed to support iOS building (1.12.1 used in this guide)
+* [`NativeScript`](https://docs.nativescript.org/), version 9.1 is used in this guide (CLI 9.1.2, Node.js 26.13.1). Follow the instructions to [setup your system](https://docs.nativescript.org/setup/) as NativeScript has various dependencies on which it relies.
+* [Android Studio](https://developer.android.com/studio) installed if you will build the Android app. The apps use Gradle 8.14 and need JDK 17 or 21 (JDK 21 is used in this guide). Note that the `ANDROID_HOME` value must be properly defined to allow building.
+* [Xcode](https://developer.apple.com/xcode/) installed (version 27.2 is used in this guide) to build iOS version of application
 * The `approov` command line tool [installed](https://approov.io/docs/latest/approov-installation/) with access to your account
 * An iOS device or simulator if you are using the iOS platform
 * An Android device or emulator if you are using the Android platform
@@ -15,7 +14,16 @@ This quickstart is written specifically for Android and iOS apps that are implem
 
 ## RUNNING THE SHAPES APP WITHOUT APPROOV
 
-A number of different variants of the shapes app are provided, namely `demo-typescript`, `demo-axios`, `demo-vue` and `demo-angular`, showing the use of different app flavours and underlying networking stacks. This run through will use `demo-typescript`, but it is possible to go through the steps using any of these different variants. Just be aware that the filenames and location of Approov specific commented out code may be different for the other variants.
+A number of different variants of the shapes app are provided, namely `demo-typescript`, `demo-axios`, `demo-vue` and `demo-angular`, showing the use of different app flavours and underlying networking stacks. They use NativeScript 9, so they run on iOS 15 or later and Android 5.1 (API level 22) or later. This run through will use `demo-typescript`, but it is possible to go through the steps using any of these different variants. Just be aware that the filenames and location of Approov specific commented out code may be different for the other variants:
+
+| Variant | HTTP client | File with the Approov lines and the URL |
+| --- | --- | --- |
+| `demo-typescript` | NativeScript `Http` module | `app/main-page.ts` |
+| `demo-axios` | axios | `app/main-page.ts` |
+| `demo-vue` | NativeScript `Http` module | `app/components/Home.vue` |
+| `demo-angular` | Angular `HttpClient` | `src/app/app.module.ts` (Approov lines), `src/app/app.component.ts` (URL and API key) |
+
+The screen itself is the same in every variant. It lives in the `shapes` folder next to these files, so the files above only hold the parts this guide changes.
 
 Firstly, clone this repo and change directory:
 
@@ -59,23 +67,27 @@ Note that if running on a device, NativeScript should detect the Team ID necessa
 
 ### Android and iOS
 
-You should see an Approov Shapes app running. This is a plain NativeScript app written in Typescript and Approov is not installed.
+You should see the Shapes app running. This is a plain NativeScript app written in Typescript and Approov is not installed.
 
 <p>
     <img src="images/home.png" width="256" title="Home Screen">
 </p>
 
-There are two buttons on the app. Pressing `Hello` will call the `shapes.approov.io` server's unprotected connectivity check endpoint `/v1/hello`, and this should succeed:
+Under the title, the protection meter shows which checks the shapes request faces. It reads them from the endpoint the app calls, so it changes as you follow this guide. At this stage only the API key is checked.
+
+There are two buttons on the app. Pressing `Say hello` will call the `shapes.approov.io` server's unprotected connectivity check endpoint `/hello`, and this should succeed:
 
 <p>
     <img src="images/hello.png" width="256" title="Hello Screen">
 </p>
 
-The `Shape` button requests a random shape from the API key protected `/v1/shapes` endpoint. This should succeed and you should see a successful shapes call with this (or another shape):
+The `Get shape` button requests a random shape from the API key protected `/v1/shapes` endpoint. This should succeed and you should see a successful shapes call with this (or another shape):
 
 <p>
     <img src="images/shape.png" width="256" title="Shape Screen">
 </p>
+
+When a request fails, the card under the stage says why and what to check. Each result is also logged as one line, for example `Shapes GET /v1/shapes 200 - 6e91b433-a320-444d-99fb-31a61410ed39`: the endpoint, the status, the error code and the request ID. Include this line if you contact Approov support.
 
 This endpoint is protected with an API key that is built into the code, and therefore can be easily extracted from the app. The subsequent steps of this guide show you how to provide better protection, either using an Approov Token or by migrating the API key to become an Approov managed secret.
 
@@ -84,8 +96,10 @@ This endpoint is protected with an API key that is built into the code, and ther
 In a shell terminal in the `demo-typescript` directory, type the following command to install the Approov plugin:
 
 ```
-ns plugin add @approov/nativescript-approov
+ns plugin add @approov/nativescript-approov@3.2.2
 ```
+
+This guide uses version 3.2.2 of the plugin. Version 3.2.3 on npm is missing its JavaScript files, so an app that imports it does not build.
 
 ## ENSURE THE SHAPES API IS ADDED
 
@@ -113,6 +127,8 @@ You should also change the Shapes endpoint the app is using by changing the mark
 ```Typescript
 const VERSION = 'v3';
 ```
+
+The protection meter now shows two checks: the API key and Approov.
 
 ## ADD YOUR SIGNING CERTIFICATE TO APPROOV
 You should add the signing certificate used to sign apps so that Approov can recognize your app as being official.
@@ -147,13 +163,15 @@ If it is not possible to download the correct certificate from the portal then i
 
 ## SHAPES APP WITH APPROOV API PROTECTION
 
-Run the app again with either `ns run android` or `ns run ios`. Now press the `Shape` button. You should now see this (or another shape):
+Run the app again with either `ns run android` or `ns run ios`. Now press the `Get shape` button. You should now see this (or another shape):
 
 <p>
     <img src="images/shape-approoved.png" width="256" title="Shape Approoved Screen">
 </p>
 
 This means that the app is obtaining a validly signed Approov token to present to the shapes endpoint.
+
+If the app gets no token, the card shows `400 token_missing` and a hint on what to check.
 
 > **NOTE:** Running the app on an Android emulator or iOS simulator will not provide valid Approov tokens. You will need to ensure it always passes on your the device (see below).
 
@@ -194,7 +212,7 @@ approov secstrings -addKey shapes_api_key_placeholder -predefinedValue yXClypapW
 
 > Note that this command requires an [admin role](https://approov.io/docs/latest/approov-usage-documentation/#account-access-roles).
 
-Run the app again and press the `Shape` button. You should now see this (or another shape):
+Run the app again and press the `Get shape` button. You should now see this (or another shape):
 
 <p>
     <img src="images/shape.png" width="256" title="Shape Screen">
